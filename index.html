@@ -287,6 +287,53 @@
                 </div>
                 Donde $C(t)$ representa la ciudadanía y residencia activa en el año $t$, y $w(t)$ pondera la participación adulta y contribución institucional. Exigir un umbral de 20 o 25 años de ciudadanía continua elimina los Falsos Negativos y neutraliza los Falsos Positivos.
             </li>
+            
+                    <div class="card">
+            <h3>Simulación Numérica del Modelo (Umbral = 20.0 puntos)</h3>
+            <p>Para llevar la integral a números concretos, asignamos $C(t) = 1$ por cada año de ciudadanía y residencia activa en EE. UU., con un peso de $w(t) = 0.2$ en la infancia/adolescencia ($0\text{–}17$ años) y $w(t) = 1.0$ en la edad adulta ($18+$ años):</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Caso Evaluado</th>
+                        <th>Cálculo de la Integral ($\sum w_i \cdot C_i$)</th>
+                        <th>Puntaje Total</th>
+                        <th>Regla 1787 vs. Modelo Matemático</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nativo estándar</strong><br>(Nacido y criado en EE. UU. hasta los 35 años)</td>
+                        <td>$(18 \text{ años} \times 0.2) + (17 \text{ años} \times 1.0)$<br>$= 3.6 + 17.0$</td>
+                        <td><span class="badge-ok">20.6 pts</span></td>
+                        <td>1787: <span class="badge-ok">Aprobado</span><br>Modelo: <span class="badge-ok">Aprobado</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nacido en Weston, criado fuera</strong><br>(Regresa a los 21 años y vive 14 años hasta los 35)</td>
+                        <td>$(0 \times 0.2) + (14 \text{ años} \times 1.0)$<br>$= 0 + 14.0$</td>
+                        <td><span class="badge-err">14.0 pts</span></td>
+                        <td>1787: <span class="badge-ok">Aprobado</span> (Falso Positivo)<br>Modelo: <span class="badge-err">Faltan 6.0 pts</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Elon Musk</strong><br>(Naturalizado en 2002 a los 31 años; evaluado a los 55)</td>
+                        <td>$(0 \times 0.2) + (24 \text{ años} \times 1.0)$<br>$= 0 + 24.0$</td>
+                        <td><span class="badge-ok">24.0 pts</span></td>
+                        <td>1787: <span class="badge-err">Rechazado</span> (Falso Negativo)<br>Modelo: <span class="badge-ok">Aprobado</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arnold Schwarzenegger</strong><br>(Naturalizado en 1983; evaluado al ganar California en 2003)</td>
+                        <td>$(0 \times 0.2) + (20 \text{ años} \times 1.0)$<br>$= 0 + 20.0$</td>
+                        <td><span class="badge-ok">20.0 pts</span></td>
+                        <td>1787: <span class="badge-err">Rechazado</span> (Falso Negativo)<br>Modelo: <span class="badge-ok">Aprobado</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-bottom: 0; font-size: 0.95rem; color: var(--text-secondary);"><em>Nota:</em> El caso nacido en Weston no queda excluido de por vida; simplemente necesita acumular 6 años adicionales de residencia adulta activa para alcanzar los 20.0 puntos.</p>
+        </div>
+
+            
+            
+            
         </ul>
     </section>
 
